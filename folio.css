@@ -299,3 +299,5 @@ dialog.overlay{position:fixed;inset:0;width:100%;height:100%;max-height:100%;max
 @keyframes spin{to{transform:rotate(1turn)}}
 #sourceVideo.pending{opacity:0}
 #hideVideo{z-index:5}
+#moreWorks{display:inline-flex;align-items:center;gap:.3em;min-height:40px;white-space:nowrap;text-decoration:none;color:inherit}#moreWorks:hover{color:#6454d9}
+@media(max-aspect-ratio:1/1){#moreWorks{margin-left:auto}}
