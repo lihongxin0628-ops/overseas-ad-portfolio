@@ -210,3 +210,10 @@
  .tools-home h2{font-size:30px}
  .tools-arc{height:calc(var(--cw)/1.72 + 60px)}
 }
+.tools-frame{position:relative}
+.tools-watch:before{content:"▶";font-size:.82em;margin-right:.72em}
+@media(max-width:700px){
+ #top .nav-item[data-top]{display:flex}
+ #top nav{gap:clamp(6px,2.2vw,16px);font-size:clamp(11px,3.23vw,15px)}
+ #top .tools-page{display:none}
+}

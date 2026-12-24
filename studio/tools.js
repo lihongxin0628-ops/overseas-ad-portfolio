@@ -9,12 +9,12 @@
      intro:'我把人物和场景分开审核，确认后再用同一组参考图生成开场和回场。',
      selector:'选择场景', views:[
        {
-         name:'咖啡店', files:['set-a-1.png','set-a-2.png','set-a-3.png','set-a-4.png'],
+         name:'咖啡店', files:['set-a-1.webp','set-a-2.webp','set-a-3.webp','set-a-4.webp'],
          shots:['开场 · 读不出旅行照片','回场 · 找回照片'],
          note:'人物和场景取自历史素材，两个镜头为展示重制。'
        },
        {
-         name:'电脑桌', files:['set-b-1.png','set-b-2.png','set-b-3.png','set-b-4.png'],
+         name:'电脑桌', files:['set-b-1.webp','set-b-2.webp','set-b-3.webp','set-b-4.webp'],
          shots:['开场 · 系统盘快满了','回场 · 空间充足'],
          note:'场景取自历史素材，人物和两个镜头为展示重制。'
        }
@@ -25,17 +25,17 @@
      alt:'为录制变声器广告搭建的网页前端，展示首排音色和右侧调节面板',
      summary:'为录制广告，我重新搭了一版变声器界面。',
      heading:'为了拍这段广告，我搭了一个网页。',
-     intro:'我重新排列出镜音色，把点击、切换和调参排进时间轴，让操作跟上旁白。',
+     intro:'我独立搭建演示网页，重新排列出镜音色，把点击、切换和调参排进时间轴。操作能跟上旁白，也减少了反复录制。',
      selector:'切换变声器界面', views:[
+       {
+         name:'我搭的广告前端', file:'demo-panel.webp', movie:'motion.mp4',
+         alt:'我搭的广告前端，移除横幅，首排为出镜音色，右侧保留调节面板',
+         note:'我去掉了活动横幅，把要演示的音色提到首排，保留右侧调节面板。'
+       },
        {
          name:'原版客户端', file:'client-panel.webp',
          alt:'EaseUS VoiceWave 原版客户端，顶部有活动横幅，下面为音色分类和调节面板',
-         note:'原版客户端保留了活动横幅、音色分类和完整的调节面板。头像和账号信息已做模糊处理。'
-       },
-       {
-         name:'我搭的广告前端', file:'demo-panel.png', movie:'motion.mp4',
-         alt:'我搭的广告前端，移除横幅，首排为出镜音色，右侧保留调节面板',
-         note:'我去掉了活动横幅，把要演示的音色提到首排，保留右侧调节面板。'
+         note:'原版客户端保留了活动横幅、音色分类和完整的调节面板。'
        }
      ]
    },
@@ -47,12 +47,12 @@
      intro:'我把下载好的报表一起导入，核对账户、日期和币种，再把五列成本明细粘贴到公司日报。',
      selector:'查看报表步骤', views:[
        {
-         name:'导入与整理', file:'step-1.png', phone:'step-1-narrow.png',
+         name:'导入与整理', file:'step-1.webp', phone:'step-1-narrow.webp',
          alt:'界面复原 · 示例数据。导入 Google、Google-HK、Bing 和 Yahoo 的四份文件，核对账户、日期与币种，按平台、天、广告系列、费用、转化价值列出八条明细',
          note:'工具把不同格式的成本明细整理为五列，复制时不带表头。'
        },
        {
-         name:'粘贴到公司日报', file:'step-2.png', phone:'step-2-narrow.png',
+         name:'粘贴到公司日报', file:'step-2.webp', phone:'step-2-narrow.webp',
          alt:'界面复原 · 示例数据。成本原始表中绿色选区 A2 到 E9 为八行五列，表头、F 列产品和 G 列语言在选区外',
          note:'我从「成本原始表」的 A 列开始粘贴，保留右侧的产品和语言两列。'
        }
@@ -96,7 +96,7 @@
  for(const n of $$('#info .sheet > :is(img,h2,p,#bioPlay)')){
    const item=n.cloneNode(true);
    item.removeAttribute('id');
-   if(item.tagName==='BUTTON') item.onclick=()=>leave(()=>launch());
+   if(item.tagName==='BUTTON') item.onclick=()=>leave(()=>travelTo(1));
    bio.append(item);
  }
  about.append(bio);
@@ -107,7 +107,7 @@
      if(current===i) node.setAttribute('aria-current','page');
      else node.removeAttribute('aria-current');
    });
-   const label=fmt(current+1)+' / 05';
+   const label=fmt(current+1)+' / 04';
    if(pageNo.textContent!==label)pageNo.textContent=label;
  }
  function positionChanged(){
@@ -120,10 +120,18 @@
    lastTop=y;
    const away=y<innerHeight*.5;
    if(stage.inert!==away) stage.inert=away;
-   const current=end<innerHeight*.5 || $('#info').open?4:away?3:progress>1.52?2:progress>.56?1:0;
+   if(detail.hidden&&!$('dialog[open]')&&!closing&&!history.state?.view&&!history.state?.panel){
+     if(Math.abs(y)<2&&location.hash!=='#tools')history.replaceState({panel:'overview',index},'',anchor());
+     if(end<=innerHeight*.5&&location.hash!=='#about')history.replaceState({at:3},'','#about');
+     if(!away&&location.hash==='#about')history.replaceState(null,'',base);
+   }
+   if(detail.hidden&&!closing&&!history.state?.view&&!history.state?.panel&&Math.abs(scrollY-travel)<2&&history.state?.at!==1){
+     history.replaceState({at:1},'',base);
+   }
+   const current=end<innerHeight*.5 || $('#info').open?3:away?2:progress>.5?1:0;
    setPage(current);
    $('#top').classList.toggle('over-tools',away);
-   if(!away || current===4)stillOnLeave();
+   if(!away || current===3)stillOnLeave();
    if(!closing && !detail.hidden && !zoom.open && (y>=innerHeight-1 || end<=1)){
      const fromBelow=end<=1, offset=fromBelow?end:y;
      leave(()=>go(topOf(fromBelow?about:root)-offset),false);
@@ -133,14 +141,14 @@
  }
  new MutationObserver(()=>{
    const i=pages.findIndex(n=>n.classList.contains('current'));
-   if(i>=0) pageNo.textContent=fmt(i+1)+' / 05';
+   if(i>=0) pageNo.textContent=fmt(i+1)+' / 04';
  }).observe($('#top nav'),{subtree:true,attributes:true,attributeFilter:['class']});
  window.addEventListener('scroll',positionChanged,{passive:true});
  window.addEventListener('resize',positionChanged);
  window.addEventListener('pageshow',positionChanged);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stillOnLeave()});
  window.addEventListener('pagehide',stillOnLeave);
- for(const b of $$('#top [data-top],#toReel,#toGallery,#top [data-show="info"]')){
+ for(const b of $$('#top [data-top],#toGallery,#top [data-show="info"]')){
    const original=b.onclick;
    b.onclick=()=> {
      const inline=b===aboutLink && stage.inert;
@@ -148,7 +156,7 @@
    };
  }
  $('#info').addEventListener('close',positionChanged);
- aboutLink.addEventListener('click',()=>{if($('#info').open)setPage(4)});
+ aboutLink.addEventListener('click',()=>{if($('#info').open)setPage(3)});
  function leave(action,reset=true){
    if(closing) return;
    const done=()=>{
@@ -172,7 +180,9 @@
      if(i===index) openProject(card);
      else select(i);
    });
-   card.append(picture(['panel-a.webp','panel-b.webp','panel-c.webp'][i],p.alt,p.id==='cost'?'panel-c-narrow.webp':null));
+   const load=()=>{if(!card.querySelector('picture'))card.append(picture(['panel-a.webp','panel-b.webp','panel-c.webp'][i],p.alt,p.id==='cost'?'panel-c-narrow.webp':null))};
+   const io=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){io.disconnect();load()}},{rootMargin:'160px 0px'});
+   io.observe(root);
    card.dataset.project=p.id;
    arc.append(card);
    return {tab,card};
@@ -264,7 +274,10 @@
    pic.append(img);
    img.alt=alt;
    img.draggable=false;
-   img.src='studio/'+file;
+   if(file.startsWith('set-')){
+     img.dataset.full='studio/'+file;
+     img.src='studio/'+file.replace('.webp','-small.webp')
+   }else img.src='studio/'+file;
    return pic;
  }
  function artwork(file,alt,phone){
@@ -325,14 +338,13 @@
      const video=el('video','tools-movie');
      player=video;
      video.setAttribute('aria-label','变声器广告前端演示');
-     video.controls=true;
-     video.setAttribute('controlslist','nodownload noremoteplayback');
+     video.controls=true;video.setAttribute('controlslist','nodownload noremoteplayback');
      video.muted=true;
      video.playsInline=true;
      video.preload='none';
      video.poster='studio/'+view.file;
      const fail=()=>{
-       if(player===video)still('演示暂时无法播放，仍可切换和放大两张界面图。');
+       if(player===video){still('演示加载失败，请重试。');$('.tools-watch').textContent='重新加载演示'}
      };
      video.onerror=fail;
      const start=()=>video.play().catch(err=>{if(err.name!=='AbortError')fail()});
@@ -341,10 +353,14 @@
        start();
      });
      const backToImage=button('tools-return','返回静帧',()=>still());
-     $('.tools-frame').replaceChildren(video);
+     const loading=el('span','waiting','正在加载');loading.setAttribute('role','status');
+     $('.tools-frame').replaceChildren(video,loading);
+     replay.disabled=true;
+     video.onplaying=()=>{loading.hidden=true;replay.disabled=false};
+     video.onwaiting=()=>loading.hidden=false;
      actions.replaceChildren(replay,backToImage);
      focus(video);
-     video.src='studio/'+view.movie;
+     video.src='studio/'+(smallNetwork()?'motion-720.mp4':view.movie);
      start();
    });
    actions.append(play);
@@ -418,7 +434,7 @@
  function magnify(b,trigger=b,push=true){
    zoomTrigger=trigger;
    const pic=b.querySelector('picture').cloneNode(true);
-   zoomScroll.replaceChildren(pic);
+   const img=pic.querySelector('img');if(img.dataset.full)img.src=img.dataset.full;zoomScroll.replaceChildren(pic);
    zoomScroll.scrollTo(0,0);
    const p=projects[index], view=p.views[option];
    $('.zoom-controls span').textContent=p.id==='image'?pic.querySelector('img').alt:p.name+' · '+view.name;
@@ -460,6 +476,7 @@
  const route=location.hash.split('/');
  const target=projects.findIndex(p=>p.id===route[1]);
  select(target>=0?target:0,true);
+ if(route[0]==='#about')go(topOf(about));
  if(route[0]==='#tools'){
    go(topOf(root));
    if(target>=0){
@@ -469,7 +486,7 @@
        scrollOffset=restored.scrollOffset||0;
        renderDetail();
        if(restored.panel==='zoom'){
-         const card=$('#projectMedia .tools-art')[restored.picture];
+         const card=$$('#projectMedia .tools-art')[restored.picture];
          if(card)magnify(card,card,false);
        }
      }else openProject(options[index].card);

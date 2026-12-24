@@ -16,16 +16,6 @@ window.FolioMetrics=(()=>{
    if(cls)n.className=cls;
    parent.append(n);return n;
  }
- function chapter(w){
-  const holder=$('#chapterMetric'),{channel:q,ads:a}=w.performance;
-  holder.replaceChildren();
-  const revenue=(w.id==='stage'||w.id==='music')&&has(a?.roas);
-  const impressions=w.id==='questions'&&has(a?.impressions);
-  const n=impressions?a.impressions:q.views;
-  el(holder,'b',revenue?pct(a.roas):Number(n)>=10000?(Number(n)/10000).toFixed(1)+' 万次':number(n)+' 次');
-  el(holder,'span',revenue?'广告支出回报率':impressions?'广告展示':'视频播放');
-  holder.title=dates(revenue||impressions?a.period:q.period);
- }
  function facts(holder,w,isCase){
   const {channel:q,ads:a}=w.performance;
   holder.className='facts';holder.replaceChildren();
@@ -70,5 +60,5 @@ window.FolioMetrics=(()=>{
  }
  $('#closeMetrics').onclick=()=>dialog.close();
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
- return {chapter,facts,open};
+ return {facts,open};
 })();

@@ -9,7 +9,6 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>李洪鑫 · 我的广告创意档案</title>
 <link rel="icon" href="identity.svg" type="image/svg+xml">
-<link rel="preload" href="media/showcase.webp" as="image">
 <link rel="stylesheet" href="folio.css">
 <link rel="stylesheet" href="metrics.css">
 <script defer src="selection.js"></script>
@@ -25,10 +24,6 @@
   <symbol id="bars" viewBox="0 0 24 24"><path d="M8.3 5.2v13.6m7.4-13.6v13.6" stroke-width="3.7"/></symbol>
   <symbol id="matrix" viewBox="0 0 24 24"><g stroke-width="1.82"><rect x="3.4" y="3.4" width="6.55" height="6.55" rx="1.65"/><rect x="14.05" y="3.4" width="6.55" height="6.55" rx="1.65"/><rect x="3.4" y="14.05" width="6.55" height="6.55" rx="1.65"/><rect x="14.05" y="14.05" width="6.55" height="6.55" rx="1.65"/></g></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11m0-11-11 11"/></symbol>
-  <symbol id="sound-on" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm12.5-.8a5.2 5.2 0 0 1 0 7.6m2.8-10.6a9.2 9.2 0 0 1 0 13.6"/></symbol>
-  <symbol id="sound-off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13.5.5 5 5m0-5-5 5"/></symbol>
-  <symbol id="enlarge" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
-  <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5M9 20v-5H4"/></symbol>
   <symbol id="chev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="jump" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5h13v13" stroke-width="1.6"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
@@ -38,7 +33,6 @@
  <button class="signature" data-top aria-label="李洪鑫，回到首页"><img width="38" height="38" src="identity.svg" alt="">李洪鑫</button>
  <nav aria-label="主导航">
   <button class="nav-item current" data-top aria-current="page">首页</button>
-  <button class="nav-item" id="toReel">作品集锦</button>
   <button class="nav-item" id="toGallery">精选案例</button>
   <button class="nav-item" data-show="info">关于我</button>
   <div class="rule"></div>
@@ -50,36 +44,13 @@
   <canvas id="field" aria-hidden="true"></canvas>
   <section id="hero" aria-labelledby="heading">
    <h1 id="heading">我的广告创意档案</h1>
-   <p>记录每一次创意、制作与投放。</p>
+   <p>从广告创意、视频制作，到投放表现与效率工具。</p>
    <div class="actions">
-    <button class="primary" id="start"><svg><use href="#triangle"/></svg>播放作品集锦</button>
-    <button class="secondary" id="browse"><svg><use href="#matrix"/></svg>浏览作品</button>
+    <button class="primary" id="browse">查看精选案例<svg aria-hidden="true"><use href="#jump"/></svg></button>
+    <button class="secondary" id="explore">探索创意工具</button>
    </div>
   </section>
-  <button id="below" aria-label="向下滚动至作品集锦"><span class="wheel" aria-hidden="true"></span><span>向下滚动</span></button>
-  <section id="cinema" aria-label="2026 广告作品集锦">
-   <div id="player">
-    <video controlslist="nodownload noremoteplayback" id="film" playsinline muted preload="none" poster="media/showcase.webp" src="media/highlights.mp4" aria-label="作品集锦"></video>
-    <button id="surface" aria-label="播放集锦"><span class="bigplay"><svg><use href="#triangle"/></svg></span></button>
-    <div id="controls">
-     <button id="play" aria-label="播放" title="播放"><svg><use href="#triangle"/></svg></button>
-     <span class="clock" id="time">00:00</span>
-     <div id="ruler">
-      <div class="track"></div>
-      <input type="range" min="0" max="16" value="0" step="0.01" aria-label="播放进度">
-     </div>
-     <span id="reelEnd" class="clock">00:16</span>
-     <button id="audio" aria-label="开启声音" title="开启声音"><svg><use href="#sound-off"/></svg></button>
-     <button id="expand" aria-label="全屏" title="全屏"><svg><use href="#enlarge"/></svg></button>
-    </div>
-    <span id="error" hidden>视频加载失败，请重新播放。</span>
-   </div>
-   <div class="film-meta">
-    <div class="film-name"><span id="index">01 / 04</span><span id="chapterName">照片恢复</span><span id="chapterMetric"></span></div>
-    <div id="strip" aria-label="选择集锦片段"></div>
-    <button class="catalog" data-show="chapters"><svg><use href="#matrix"/></svg>片段目录</button>
-   </div>
-  </section>
+  <button id="below" aria-label="向下滚动至精选案例"><span class="wheel" aria-hidden="true"></span><span>向下滚动</span></button>
   <section id="gallery" aria-labelledby="worksLabel" inert>
    <div class="galInner">
     <div class="galHead">
@@ -156,7 +127,8 @@
      <button id="playArt" aria-label="播放完整广告"><span><svg><use href="#triangle"/></svg></span></button>
      <video controlslist="nodownload noremoteplayback" id="sourceVideo" playsinline controls preload="none" hidden></video>
      <button id="hideVideo" aria-label="关闭全片" hidden><svg><use href="#cross"/></svg></button>
-     <span id="badFilm" hidden>视频暂时无法加载，请重新播放。</span>
+     <span class="waiting" role="status" hidden>正在加载</span>
+     <button id="badFilm" hidden>暂时无法播放 · 重新加载</button>
     </div>
     <div id="caseText">
      <div id="category"></div>
@@ -192,14 +164,6 @@
   </div>
  </div>
 </dialog>
-<dialog id="chapters" aria-labelledby="catalog-heading">
- <div class="sheet">
-  <button class="close" aria-label="关闭目录"><svg><use href="#cross"/></svg></button>
-  <h2 id="catalog-heading">作品集锦</h2>
-  <p class="edition">2026 年 · 4 部作品选段 · 16 秒</p>
-  <div class="list" id="picks"></div>
- </div>
-</dialog>
 <dialog id="info" aria-labelledby="bio-heading">
  <div class="sheet">
   <button class="close" aria-label="关闭简介"><svg><use href="#cross"/></svg></button>
@@ -207,7 +171,7 @@
   <h2 id="bio-heading">你好，我是李洪鑫。</h2>
   <p>我做海外广告创意，也为自己的制作流程开发工具。</p>
   <p>一支变声器广告，观众听到第一句话之前，画面能先讲清什么？我把这样的想法剪成短片，再对照投放表现，决定下一次怎么剪。</p>
-  <button id="bioPlay" class="primary"><svg><use href="#triangle"/></svg>播放作品集锦</button>
+  <button id="bioPlay" class="primary">查看精选案例<svg aria-hidden="true"><use href="#jump"/></svg></button>
  </div>
 </dialog>
 <dialog id="metricsDialog" aria-labelledby="metricsTitle">

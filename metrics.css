@@ -1,37 +1,5 @@
-#cinema{container-type:inline-size}
-.film-meta{grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(14px,3cqw,54px)}
-.film-name,#chapterMetric,.statIntro,#caseStats,.metricsTop{display:flex;align-items:center}
-.film-name{white-space:nowrap;gap:clamp(9px,1.3cqw,20px)}
-#chapterMetric{border-left:1px solid #dad9df;padding-left:1.3cqw;gap:.5em;font-size:clamp(13px,1.22cqw,18px);color:#575960}
-#chapterMetric b{font-size:1.18em;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-#chapterMetric small,#casePropLabel{font-size:.92em;color:#625587}
-#chapterMetric small{margin-left:.36em}
-@container (max-width:900px){
- .film-meta{gap:14px}
- .film-name{flex-wrap:wrap;row-gap:2px}
- #chapterMetric{width:100%;border:0;padding:0}
- #strip button{width:clamp(38px,6cqw,54px)}
- #chapterName{font-size:16px}
-}
-@container (max-width:625px){
- .film-meta{position:relative;display:flex;justify-content:space-between}
- #chapterMetric{font-size:clamp(11px,3.35cqw,14px);gap:.38em}
- .film-meta .catalog{font-size:13px;gap:4px}
-}
-@media(max-aspect-ratio:1/1){
- #strip button{width:19%}
-}
-@container (max-width:338px){
- .film-meta{gap:4px}
- .film-meta .catalog{font-size:12px}
- .catalog svg{display:none}
-}
-@media(max-height:560px) and (orientation:landscape){
- #chapterName{font-size:14px}
- #chapterMetric{font-size:11px}
- .film-meta .catalog{font-size:12px}
- #index{font-size:11px}
-}
+.statIntro,#caseStats,.metricsTop{display:flex;align-items:center}
+#casePropLabel{font-size:.92em;color:#625587}
 #summary{min-width:0}
 #galResults{flex-shrink:0}
 #galResults.pending{justify-content:flex-end;color:var(--cool);font-size:clamp(13px,1.3vw,21px)}
@@ -87,7 +55,6 @@
 }
 #draft:empty,#casePropLabel:empty,#showMetrics[hidden],.facts.pending:empty{display:none}
 .statIntro:has(#casePropLabel:empty){justify-content:flex-end}
-#chapterMetric small:only-child{font-size:clamp(12px,1.3vw,22px)}
-#chapterMetric span,.facts small{overflow-wrap:anywhere;white-space:normal}
+.facts small{overflow-wrap:anywhere;white-space:normal}
 @media(max-width:520px){#draft{font-size:11px}.facts .unmatched{white-space:normal}#casePropLabel{white-space:normal}}
-#metricBody .scope{margin-top:8px}#metricBody dd{font-variant-numeric:tabular-nums}#chapterMetric:empty{display:none}
+#metricBody .scope{margin-top:8px}#metricBody dd{font-variant-numeric:tabular-nums}
