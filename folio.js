@@ -275,7 +275,12 @@ function schedule(i,delay){
    v.muted=true;v.play().catch(()=>v.classList.remove('ready'))
  },delay)
 }
+let rangeStarted=false;
 function preview(){
+ if(!rangeStarted&&g>.15&&smallNetwork()&&'serviceWorker' in navigator&&/(?:Chrome|Chromium)\//.test(navigator.userAgent)){
+   rangeStarted=true;
+   navigator.serviceWorker.register('./mobile-range.js').catch(()=>{});
+ }
  const eligible=!smallNetwork()&&!stage.inert&&g>.87&&!document.hidden&&!$('dialog[open]')&&running&&Math.abs(center-target)<.065&&!drag;
  const next=eligible?index:-1;
  if(next===auto)return;

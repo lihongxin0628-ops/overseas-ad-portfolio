@@ -284,9 +284,8 @@ dialog.overlay{position:fixed;inset:0;width:100%;height:100%;max-height:100%;max
  #caseLine{font-size:12px}#category{font-size:10px}#firstActs{gap:1.3vw}
  #watch span{display:none}
 }
-#draft{font-size:13px;color:#6a5c88;display:block;margin-top:4px}#draft:empty{display:none}#strip{max-width:52vw;overflow:auto;padding:5px}
-#strip button{flex-shrink:0}#strip::-webkit-scrollbar{display:none}#review{margin-bottom:4vh}
-@media(max-aspect-ratio:1/1){#strip{max-width:95vw}}
+#draft{font-size:13px;color:#6a5c88;display:block;margin-top:4px}#draft:empty{display:none}
+#review{margin-bottom:4vh}
 @media(max-width:760px){#draft{font-size:11px}.indicator button{padding:0 4px}.galHead h2{letter-spacing:-.04em}}
 #gallery{transform-origin:50% 60%}
 #hero p{padding-inline:5vw;text-wrap:balance;line-height:1.6}
