@@ -2,7 +2,7 @@
  'use strict';
  const $=s=>document.querySelector(s),items=window.wallItems,nav=$('nav'),grid=$('#grid');
  const dialog=$('dialog'),video=$('video'),retry=$('#retry'),loading=$('small');
- const cats=['全部','磁盘管理','数据恢复','变声器','音频处理','其他'].filter((c,i)=>!i||items.some(x=>x.category===c));
+ const cats=['全部','磁盘管理','数据恢复','变声器','音频处理','屏幕录制','其他'].filter((c,i)=>!i||items.some(x=>x.category===c));
  const duration=d=>Math.floor(Math.round(d)/60)+':'+String(Math.round(d)%60).padStart(2,'0');
  let visible=[],index=0,active,offset=0,gesture=null,serial=0;
  const io=new IntersectionObserver(entries=>{
